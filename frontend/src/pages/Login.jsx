@@ -24,7 +24,7 @@ const Login = () => {
     if (isRegistering) {
         const result = await register(name, rollNumber, password);
         if (result.success) {
-            showToast("Identity catalogued. Please authorize to enter.", "success");
+            showToast("Account created! Please login to continue.", "success");
             setIsRegistering(false);
             setName('');
             setRollNumber('');
@@ -36,7 +36,7 @@ const Login = () => {
     } else {
         const result = await login(rollNumber, password, role);
         if (result.success) {
-          showToast(`Authorization granted, ${role === 'admin' ? 'Administrator' : 'Student'}!`, 'success');
+          showToast(`Welcome! Login successful.`, 'success');
           navigate(result.role === 'admin' ? '/admin/dashboard' : '/');
         } else {
           setError(result.message);
@@ -103,61 +103,59 @@ const Login = () => {
         <div style={{ width: '100%', maxWidth: '380px' }} className="fade-in login-card">
           <div style={{ textAlign: 'center', marginBottom: '32px' }}>
             <h2 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: '8px', color: '#0F172A', fontFamily: 'var(--font-display)' }}>
-                {isRegistering ? "Join CampusEats ✨" : "Welcome back! 👋"}
+                Welcome to CampusEats
             </h2>
             <p style={{ color: '#94A3B8', fontSize: '0.9rem', fontWeight: 600 }}>
-                {isRegistering ? "Create an account to start ordering." : "Please enter your details to authorize."}
+                Order your favorite campus meals quickly and easily
             </p>
           </div>
 
-          {/* Role Toggle Tabs */}
-          {!isRegistering && (
-            <div style={{ 
-                display: 'flex', 
-                background: 'white', 
-                borderRadius: '16px', 
-                padding: '6px', 
-                marginBottom: '32px',
-                border: '1.5px solid #F1F5F9',
-                boxShadow: 'var(--shadow-sm)'
-              }}>
-                <button 
-                  onClick={() => setRole('user')}
+          {/* Login/Register Toggle Tabs */}
+          <div style={{ 
+              display: 'flex', 
+              background: 'white', 
+              borderRadius: '16px', 
+              padding: '6px', 
+              marginBottom: '32px',
+              border: '1.5px solid #F1F5F9',
+              boxShadow: 'var(--shadow-sm)'
+            }}>
+              <button 
+                onClick={() => setIsRegistering(false)}
+              style={{
+                flex: 1,
+                padding: '12px',
+                borderRadius: '12px',
+                background: !isRegistering ? '#FF6B35' : 'transparent',
+                color: !isRegistering ? 'white' : '#94A3B8',
+                fontWeight: 800,
+                fontSize: '0.82rem',
+                minHeight: '44px'
+              }}
+            >
+              Login
+            </button>
+            <button 
+                onClick={() => setIsRegistering(true)}
                 style={{
                   flex: 1,
                   padding: '12px',
                   borderRadius: '12px',
-                  background: role === 'user' ? '#FF6B35' : 'transparent',
-                  color: role === 'user' ? 'white' : '#94A3B8',
+                  background: isRegistering ? '#FF6B35' : 'transparent',
+                  color: isRegistering ? 'white' : '#94A3B8',
                   fontWeight: 800,
                   fontSize: '0.82rem',
                   minHeight: '44px'
                 }}
-              >
-                Student
-              </button>
-              <button 
-                  onClick={() => setRole('admin')}
-                  style={{
-                    flex: 1,
-                    padding: '12px',
-                    borderRadius: '12px',
-                    background: role === 'admin' ? '#FF6B35' : 'transparent',
-                    color: role === 'admin' ? 'white' : '#94A3B8',
-                    fontWeight: 800,
-                    fontSize: '0.82rem',
-                    minHeight: '44px'
-                  }}
-              >
-                  Admin
-              </button>
-            </div>
-          )}
+            >
+                Create Account
+            </button>
+          </div>
 
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {isRegistering && (
                 <div>
-                    <label style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748B', display: 'block', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.8px' }}>Full Identity</label>
+                    <label style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748B', display: 'block', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.8px' }}>Full Name</label>
                     <input 
                         type="text" 
                         placeholder="e.g. Raheem Sulthan" 
@@ -172,7 +170,7 @@ const Login = () => {
             
             <div>
               <label style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748B', display: 'block', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.8px' }}>
-                {role === 'admin' ? 'Authorized Admin ID' : 'Student Roll Number'}
+                Roll Number
               </label>
               <input 
                 type="text" 
@@ -197,7 +195,7 @@ const Login = () => {
 
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
-                <label style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748B', display: 'block', textTransform: 'uppercase', letterSpacing: '0.8px' }}>Security Passphrase</label>
+                <label style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748B', display: 'block', textTransform: 'uppercase', letterSpacing: '0.8px' }}>Password</label>
                 {!isRegistering && <span onClick={() => setShowModal(true)} style={{ fontSize: '0.75rem', color: '#FF6B35', fontWeight: 800, cursor: 'pointer' }}>Forgotten?</span>}
               </div>
               <input 
@@ -228,18 +226,32 @@ const Login = () => {
                 className="btn-primary" 
                 style={{ padding: '16px', borderRadius: '14px', fontSize: '1rem', background: '#FF6B35', border: 'none', fontWeight: 900, cursor: 'pointer', minHeight: '56px', marginTop: '12px', boxShadow: '0 12px 30px rgba(255,107,53,0.3)' }}
             >
-              {isRegistering ? "Engage Account" : `Authorize Access`}
+              {isRegistering ? "Create Account" : "Login"}
             </button>
           </form>
           
           <p style={{ marginTop: '32px', textAlign: 'center', fontSize: '0.9rem', color: '#64748B', fontWeight: 600 }}>
-            {isRegistering ? "Already catalogued?" : "New to CampusEats?"} 
-            <span 
-                onClick={() => setIsRegistering(!isRegistering)} 
-                style={{ color: '#FF6B35', fontWeight: 800, cursor: 'pointer', marginLeft: '8px' }}
-            >
-                {isRegistering ? "Sign In" : "Catalogue Identity"}
-            </span>
+            {!isRegistering ? (
+              <>
+                Don't have an account? 
+                <span 
+                    onClick={() => setIsRegistering(true)} 
+                    style={{ color: '#FF6B35', fontWeight: 800, cursor: 'pointer', marginLeft: '8px' }}
+                >
+                    Create one
+                </span>
+              </>
+            ) : (
+              <>
+                Already have an account? 
+                <span 
+                    onClick={() => setIsRegistering(false)} 
+                    style={{ color: '#FF6B35', fontWeight: 800, cursor: 'pointer', marginLeft: '8px' }}
+                >
+                    Login
+                </span>
+              </>
+            )}
           </p>
         </div>
       </div>
@@ -263,8 +275,8 @@ const Login = () => {
                 maxWidth: '400px',
                 boxShadow: '0 30px 100px rgba(0,0,0,0.15)'
             }}>
-                <h3 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: '12px', color: '#0F172A', fontFamily: 'var(--font-display)' }}>Security Reset</h3>
-                <p style={{ color: '#64748B', fontSize: '0.95rem', marginBottom: '28px', lineHeight: 1.6 }}>Internal roll number verification required for passphrase recovery.</p>
+                <h3 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: '12px', color: '#0F172A', fontFamily: 'var(--font-display)' }}>Reset Password</h3>
+                <p style={{ color: '#64748B', fontSize: '0.95rem', marginBottom: '28px', lineHeight: 1.6 }}>Please enter your roll number to reset your password.</p>
                 
                 <input 
                     type="text" 
@@ -282,7 +294,7 @@ const Login = () => {
                             setResetRoll('');
                         }}
                         style={{ flex: 2, background: '#FF6B35', color: 'white', padding: '14px', borderRadius: '16px', fontWeight: 900, minHeight: '52px' }}
-                    >Dispatch Link</button>
+                    >Send Link</button>
                     <button 
                         onClick={() => setShowModal(false)}
                         style={{ flex: 1, background: '#F1F5F9', color: '#64748B', padding: '14px', borderRadius: '16px', fontWeight: 800, minHeight: '52px' }}
