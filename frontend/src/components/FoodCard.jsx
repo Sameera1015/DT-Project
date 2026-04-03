@@ -43,19 +43,20 @@ const FoodCard = ({ food }) => {
   return (
     <div className="food-card" style={{
       background: 'white',
-      borderRadius: '20px',
+      borderRadius: '24px',
       overflow: 'hidden',
       boxShadow: 'var(--shadow-sm)',
       transition: 'all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)',
       width: '100%',
-      maxWidth: '300px',
-      margin: '12px',
-      position: 'relative'
+      marginBottom: '12px',
+      position: 'relative',
+      border: '1.5px solid rgba(241, 245, 249, 0.8)'
     }}>
       <style>{`
         .food-card:hover {
           transform: translateY(-6px);
-          box-shadow: var(--shadow-lg);
+          box-shadow: var(--shadow);
+          border-color: rgba(255,107,53,0.15);
         }
         .food-card:hover .food-img {
           transform: scale(1.08);
@@ -67,7 +68,7 @@ const FoodCard = ({ food }) => {
 
       {/* Image Section */}
       <div style={{ 
-        height: '200px', 
+        height: '220px', 
         overflow: 'hidden', 
         position: 'relative',
         background: 'linear-gradient(135deg, #FFE8DE, #FFF0EB)'
@@ -92,17 +93,18 @@ const FoodCard = ({ food }) => {
         {/* Category Badge */}
         <div style={{
             position: 'absolute',
-            top: '12px',
-            left: '12px',
-            background: 'rgba(255, 255, 255, 0.92)',
+            top: '16px',
+            left: '16px',
+            background: 'rgba(255, 255, 255, 0.95)',
             backdropFilter: 'blur(8px)',
-            padding: '4px 10px',
+            padding: '6px 12px',
             borderRadius: '99px',
-            fontSize: '0.68rem',
-            fontWeight: '700',
+            fontSize: '0.72rem',
+            fontWeight: '800',
             color: '#0F172A',
             textTransform: 'uppercase',
-            letterSpacing: '0.8px'
+            letterSpacing: '0.8px',
+            boxShadow: '0 4px 12px rgba(0,0,0,0.05)'
         }}>
             {food.category}
         </div>
@@ -111,15 +113,15 @@ const FoodCard = ({ food }) => {
         {rating >= 4.5 && (
             <div style={{
                 position: 'absolute',
-                top: '12px',
-                right: '12px',
+                top: '16px',
+                right: '16px',
                 background: 'linear-gradient(135deg, #FF6B35, #FFD166)',
                 color: 'white',
-                fontSize: '0.65rem',
-                fontWeight: '700',
-                padding: '4px 10px',
+                fontSize: '0.68rem',
+                fontWeight: '800',
+                padding: '6px 12px',
                 borderRadius: '99px',
-                boxShadow: '0 2px 8px rgba(255,107,53,0.3)'
+                boxShadow: '0 4px 12px rgba(255,107,53,0.3)'
             }}>
                 ⭐ Top Pick
             </div>
@@ -142,11 +144,12 @@ const FoodCard = ({ food }) => {
                 <span style={{ 
                     background: '#0F172A', 
                     color: 'white', 
-                    padding: '8px 16px', 
+                    padding: '10px 20px', 
                     borderRadius: '50px', 
                     fontWeight: '800', 
-                    fontSize: '0.8rem',
-                    textTransform: 'uppercase'
+                    fontSize: '0.85rem',
+                    textTransform: 'uppercase',
+                    boxShadow: '0 8px 30px rgba(15,23,42,0.3)'
                 }}>Out of Stock</span>
             </div>
         )}
@@ -154,73 +157,82 @@ const FoodCard = ({ food }) => {
 
       {/* Content Section */}
       <div style={{ padding: '24px' }}>
-        <div style={{ marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <div style={{ display: 'flex', gap: '2px' }}>{renderStars()}</div>
-            <span style={{ fontSize: '11px', color: '#94A3B8', fontWeight: '600' }}>{rating} ({reviewCount})</span>
+        <div style={{ marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ display: 'flex', gap: '3px' }}>{renderStars()}</div>
+            <span style={{ fontSize: '12px', color: '#94A3B8', fontWeight: '700' }}>{rating} ({reviewCount})</span>
         </div>
 
         <h3 style={{ 
-            fontSize: '1.2rem', 
+            fontSize: '1.3rem', 
             fontWeight: 800, 
             color: '#0F172A', 
             marginBottom: '8px',
-            fontFamily: 'var(--font-display)'
+            fontFamily: 'var(--font-display)',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis'
         }}>{food.name}</h3>
         
         <p style={{ 
             color: '#64748B', 
-            fontSize: '0.85rem', 
-            marginBottom: '20px', 
-            height: '40px', 
+            fontSize: '0.88rem', 
+            marginBottom: '24px', 
+            height: '44px', 
             overflow: 'hidden',
-            lineHeight: 1.5
+            lineHeight: 1.6,
+            display: '-webkit-box',
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: 'vertical'
         }}>
           {food.description}
         </p>
         
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-            <span style={{ fontWeight: '800', fontSize: '1.3rem', color: '#0F172A', fontFamily: 'monospace' }}>₹{food.price}</span>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
+            <span style={{ fontWeight: '900', fontSize: '1.4rem', color: '#0F172A', fontFamily: 'monospace' }}>₹{food.price}</span>
             
             {food.available && (
                 <div style={{ 
                     display: 'flex', 
                     alignItems: 'center', 
-                    gap: '10px', 
+                    gap: '12px', 
                     background: '#F8FAFC', 
-                    padding: '4px 6px', 
-                    borderRadius: '99px' 
+                    padding: '6px 8px', 
+                    borderRadius: '99px',
+                    border: '1px solid #F1F5F9'
                 }}>
                     <button 
                         onClick={() => setQuantity(Math.max(1, quantity - 1))} 
                         style={{ 
-                            width: '28px', 
-                            height: '28px', 
+                            width: '32px', 
+                            height: '32px', 
                             borderRadius: '50%', 
                             background: 'white', 
-                            boxShadow: '0 2px 6px rgba(0,0,0,0.08)',
+                            boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
                             fontWeight: 'bold',
-                            fontSize: '1rem',
-                            color: '#64748B'
+                            fontSize: '1.2rem',
+                            color: '#64748B',
+                            minHeight: '32px'
                         }}
                     >-</button>
-                    <span style={{ fontWeight: '700', width: '20px', textAlign: 'center', fontSize: '0.9rem' }}>{quantity}</span>
+                    <span style={{ fontWeight: '800', width: '24px', textAlign: 'center', fontSize: '0.95rem' }}>{quantity}</span>
                     <button 
                         onClick={() => setQuantity(quantity + 1)} 
                         style={{ 
-                            width: '28px', 
-                            height: '28px', 
+                            width: '32px', 
+                            height: '32px', 
                             borderRadius: '50%', 
                             background: 'white', 
-                            boxShadow: '0 2px 6px rgba(0,0,0,0.08)',
+                            boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
                             fontWeight: 'bold',
-                            fontSize: '1rem',
-                            color: '#64748B'
+                            fontSize: '1.2rem',
+                            color: '#64748B',
+                            minHeight: '32px'
                         }}
                     >+</button>
                 </div>
@@ -232,19 +244,21 @@ const FoodCard = ({ food }) => {
           disabled={!food.available}
           style={{ 
             width: '100%', 
-            padding: '12px', 
-            fontSize: '0.88rem', 
-            borderRadius: '12px',
+            padding: '16px', 
+            fontSize: '0.95rem', 
+            borderRadius: '16px',
             background: food.available ? 'var(--primary)' : '#E2E8F0',
             color: food.available ? 'white' : '#94A3B8',
-            fontWeight: '700',
+            fontWeight: '800',
             border: 'none',
             cursor: food.available ? 'pointer' : 'not-allowed',
-            transition: '0.2s cubic-bezier(0.4, 0, 0.2, 1)'
+            transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+            minHeight: '52px',
+            boxShadow: food.available ? '0 8px 24px rgba(255,107,53,0.2)' : 'none'
           }}
           onClick={handleAdd}
         >
-          {isAdding ? "✓ Added!" : (!food.available ? "Unavailable" : "Add to Cart")}
+          {isAdding ? "✓ Authorized!" : (!food.available ? "Out of Stock" : "Add to Basket")}
         </button>
       </div>
     </div>

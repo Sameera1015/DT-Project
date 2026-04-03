@@ -4,173 +4,239 @@ import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 
 const Navbar = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { user, logout } = useAuth();
   const { cartCount } = useCart();
   const location = useLocation();
   const navigate = useNavigate();
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [bounce, setBounce] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close mobile menu on route change
   useEffect(() => {
-    if (cartCount > 0) {
-      setBounce(true);
-      const timer = setTimeout(() => setBounce(false), 400);
-      return () => clearTimeout(timer);
-    }
-  }, [cartCount]);
+    setIsMobileMenuOpen(false);
+  }, [location.pathname]);
 
-  const initials = user?.name ? user.name.split(' ').map(n => n[0]).join('').toUpperCase() : 'U';
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
 
   const navLinks = [
-    { name: 'Home', path: '/' },
     { name: 'Menu', path: '/menu' },
-    { name: 'My Orders', path: '/my-orders' }
+    { name: 'Track', path: '/my-orders' },
+    { name: 'Cart', path: '/cart', count: cartCount }
   ];
 
+  const isActive = (path) => location.pathname === path;
+
   return (
-    <>
-      <nav style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '64px',
-        background: scrolled ? 'rgba(255, 255, 255, 0.9)' : 'rgba(255, 255, 255, 0.8)',
-        backdropFilter: scrolled ? 'blur(20px)' : 'blur(10px)',
-        zIndex: 1000,
-        display: 'flex',
-        alignItems: 'center',
-        padding: '0 40px',
-        borderBottom: scrolled ? '1px solid rgba(0,0,0,0.05)' : '1px solid rgba(255,255,255,0.2)',
-        boxShadow: scrolled ? '0 10px 20px rgba(0,0,0,0.04)' : 'none',
-        transition: 'all 0.4s ease'
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '50px', width: '100%', justifyContent: 'space-between' }}>
-          {/* Logo */}
-          <Link to="/" style={{ 
-            fontSize: '1.5rem', 
+    <nav style={{
+      position: 'fixed',
+      top: 0, left: 0, right: 0,
+      background: isScrolled || isMobileMenuOpen ? 'rgba(255, 255, 255, 0.98)' : 'transparent',
+      backdropFilter: isScrolled || isMobileMenuOpen ? 'blur(16px)' : 'none',
+      height: '72px',
+      display: 'flex',
+      alignItems: 'center',
+      zIndex: 1000,
+      borderBottom: isScrolled || isMobileMenuOpen ? '1.5px solid rgba(241, 245, 249, 0.8)' : 'none',
+      transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)'
+    }}>
+      <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Link to="/" style={{ 
+            fontSize: 'clamp(1.2rem, 4vw, 1.6rem)', 
             fontWeight: 800, 
             fontFamily: 'var(--font-display)',
             background: 'linear-gradient(135deg, #FF6B35, #FFD166)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
-            letterSpacing: '-1px'
-          }}>
-            CampusEats
-          </Link>
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px'
+        }}>
+          CampusEats 🍟
+        </Link>
 
-          {/* Desktop Links */}
-          <div style={{ display: 'flex', gap: '32px', alignItems: 'center' }} className="desktop-nav">
-            {navLinks.map(link => (
-              <Link 
-                key={link.name} 
-                to={link.path} 
-                style={{ 
-                  fontWeight: 600, 
-                  fontSize: '0.85rem', 
-                  color: location.pathname === link.path ? '#FF6B35' : '#0F172A',
-                  position: 'relative',
-                  padding: '8px 0',
-                  transition: '0.3s'
-                }}
-              >
-                {link.name}
-                {location.pathname === link.path && (
-                  <div style={{
-                    position: 'absolute',
-                    bottom: 0,
-                    left: 0,
-                    width: '100%',
-                    height: '2px',
-                    background: '#FF6B35',
-                    borderRadius: '2px'
-                  }} />
-                )}
-              </Link>
-            ))}
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-            {/* Cart Icon */}
+        {/* Desktop Menu */}
+        <div style={{ display: 'none', gap: '32px', alignItems: 'center' }} className="desktop-menu">
+          {navLinks.map(link => (
             <Link 
-              to="/cart" 
-              className={bounce ? 'cart-bounce' : ''}
-              style={{ position: 'relative', padding: '8px' }}
+              key={link.path} 
+              to={link.path}
+              style={{
+                fontSize: '0.9rem',
+                fontWeight: 700,
+                color: isActive(link.path) ? '#FF6B35' : '#64748B',
+                position: 'relative',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '8px 0'
+              }}
             >
-              <span style={{ fontSize: '1.4rem' }}>🛒</span>
-              {cartCount > 0 && (
-                <span style={{
-                  position: 'absolute',
-                  top: '-4px',
-                  right: '-4px',
-                  background: '#FF6B35',
-                  color: 'white',
-                  fontSize: '10px',
-                  fontWeight: 800,
-                  width: '20px',
-                  height: '20px',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 2px 8px rgba(255,107,53,0.3)',
-                  border: '2px solid white'
-                }}>
-                  {cartCount}
-                </span>
+              {link.name}
+              {link.count > 0 && (
+                <span style={{ 
+                    background: '#FF6B35', 
+                    color: 'white', 
+                    fontSize: '10px', 
+                    padding: '2px 6px', 
+                    borderRadius: '50px',
+                    boxShadow: '0 2px 8px rgba(255,107,53,0.3)'
+                }}>{link.count}</span>
+              )}
+              {isActive(link.path) && (
+                <span style={{ 
+                    position: 'absolute', 
+                    bottom: '-2px', 
+                    left: 0, width: '100%', 
+                    height: '2px', 
+                    background: '#FF6B35', 
+                    borderRadius: '2px' 
+                }} />
               )}
             </Link>
-
-            {/* Profile Avatar */}
-            <div style={{ position: 'relative', cursor: 'pointer' }} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-                <div style={{
-                    width: '36px',
-                    height: '36px',
-                    borderRadius: '50%',
-                    background: 'linear-gradient(135deg, #FF6B35, #FFD166)',
-                    color: 'white',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontWeight: '700',
-                    fontSize: '0.8rem',
-                    boxShadow: '0 4px 10px rgba(255,107,53,0.2)',
-                    border: '2px solid rgba(255,255,255,0.8)'
-                }}>
-                    {initials}
-                </div>
-            </div>
-
-            {/* Logout Mobile/Drawer Link Placeholder */}
-            <button 
-              onClick={() => { logout(); navigate('/login'); }}
-              style={{ background: 'none', color: '#94A3B8', fontSize: '0.8rem', fontWeight: 600 }}
-            >
-              Logout
-            </button>
-          </div>
+          ))}
+          <button 
+            onClick={handleLogout}
+            style={{ 
+                background: 'rgba(239, 68, 68, 0.08)', 
+                color: '#EF4444', 
+                padding: '8px 20px', 
+                borderRadius: '12px', 
+                fontWeight: 800,
+                fontSize: '0.85rem'
+            }}
+          >Logout</button>
         </div>
-      </nav>
+
+        {/* Mobile Toggle Button */}
+        <button 
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          style={{
+            display: 'none',
+            background: 'none',
+            padding: '12px',
+            borderRadius: '12px',
+            border: 'none',
+            cursor: 'pointer',
+            minHeight: '48px',
+            minWidth: '48px'
+          }}
+          className="mobile-toggle"
+          aria-label="Toggle Menu"
+        >
+          <div style={{
+            width: '24px',
+            height: '2px',
+            background: '#0F172A',
+            marginBottom: '6px',
+            borderRadius: '2px',
+            transition: '0.3s',
+            transform: isMobileMenuOpen ? 'rotate(45deg) translate(5px, 6px)' : 'none'
+          }} />
+          <div style={{
+            width: '24px',
+            height: '2px',
+            background: '#0F172A',
+            marginBottom: '6px',
+            borderRadius: '2px',
+            opacity: isMobileMenuOpen ? 0 : 1,
+            transition: '0.3s'
+          }} />
+          <div style={{
+            width: '24px',
+            height: '2px',
+            background: '#0F172A',
+            borderRadius: '2px',
+            transition: '0.3s',
+            transform: isMobileMenuOpen ? 'rotate(-45deg) translate(5px, -6px)' : 'none'
+          }} />
+        </button>
+      </div>
+
+      {/* Mobile Menu Overlay */}
+      <div 
+        style={{
+          position: 'fixed',
+          top: '72px', left: 0, width: '100%',
+          height: 'calc(100vh - 72px)',
+          background: 'white',
+          padding: '24px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '12px',
+          zIndex: 999,
+          transform: isMobileMenuOpen ? 'translateX(0)' : 'translateX(100%)',
+          transition: 'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
+          boxShadow: '-10px 0 30px rgba(0,0,0,0.05)'
+        }}
+      >
+        {navLinks.map((link, idx) => (
+          <Link 
+            key={link.path} 
+            to={link.path}
+            style={{
+              fontSize: '1.2rem',
+              fontWeight: 800,
+              color: isActive(link.path) ? '#FF6B35' : '#0F172A',
+              padding: '20px',
+              background: isActive(link.path) ? 'var(--primary-light)' : '#F8FAFC',
+              borderRadius: '20px',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              transition: 'all 0.2s ease',
+              animation: isMobileMenuOpen ? `fadeIn 0.4s ease forwards ${idx * 0.1}s` : 'none',
+              opacity: 0
+            }}
+          >
+            {link.name}
+            {link.count > 0 && (
+              <span style={{ 
+                  background: '#FF6B35', 
+                  color: 'white', 
+                  fontSize: '12px', 
+                  padding: '4px 12px', 
+                  borderRadius: '50px'
+              }}>{link.count}</span>
+            )}
+          </Link>
+        ))}
+        <button 
+          onClick={handleLogout}
+          style={{ 
+              marginTop: 'auto',
+              background: '#EF4444', 
+              color: 'white', 
+              padding: '20px', 
+              borderRadius: '20px', 
+              fontWeight: 800,
+              fontSize: '1.1rem',
+              width: '100%',
+              boxShadow: '0 8px 24px rgba(239,68,68,0.2)',
+              minHeight: '60px'
+          }}
+        >Logout Account</button>
+      </div>
 
       <style>{`
-        @keyframes cartBounce {
-          0%, 100% { transform: scale(1); }
-          50% { transform: scale(1.35); }
+        @media (min-width: 769px) {
+            .desktop-menu { display: flex !important; }
         }
-        .cart-bounce { animation: cartBounce 0.4s ease; }
-        
         @media (max-width: 768px) {
-          .desktop-nav { display: none !important; }
+            .mobile-toggle { display: flex !important; flex-direction: column; justify-content: center; align-items: center; }
         }
       `}</style>
-    </>
+    </nav>
   );
 };
 
