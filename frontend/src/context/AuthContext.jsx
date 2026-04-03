@@ -1,10 +1,9 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { API_BASE } from '../api/config';
 
 const AuthContext = createContext();
 
 export const useAuth = () => useContext(AuthContext);
-
-const API_BASE = 'http://localhost:5000/api/auth';
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -21,19 +20,20 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (rollNumber, password, role) => {
     try {
-      const response = await fetch(`${API_BASE}/login`, {
+      const response = await fetch(`${API_BASE}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ rollNumber, password, role })
       });
 
       const data = await response.json();
-      if (!response.ok) throw new Error(data.message || 'Login failed');
+      if (!response.ok || !data.success) throw new Error(data.message || 'Authorization key mismatch.');
 
       localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify(data.user));
       setUser(data.user);
-      return { success: true };
+      
+      return { success: true, role: data.user.role };
     } catch (err) {
       return { success: false, message: err.message };
     }
@@ -41,14 +41,14 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (name, rollNumber, password) => {
     try {
-        const response = await fetch(`${API_BASE}/register`, {
+        const response = await fetch(`${API_BASE}/auth/register`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, rollNumber, password })
         });
   
         const data = await response.json();
-        if (!response.ok) throw new Error(data.message || 'Registration failed');
+        if (!response.ok || !data.success) throw new Error(data.message || 'Identity catalogue failed.');
         return { success: true };
       } catch (err) {
         return { success: false, message: err.message };
@@ -58,6 +58,7 @@ export const AuthProvider = ({ children }) => {
   const logout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
+    localStorage.removeItem('cart');
     setUser(null);
   };
 

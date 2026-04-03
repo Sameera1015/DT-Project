@@ -1,11 +1,10 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useToast } from './ToastContext';
+import { API_BASE } from '../api/config';
 
 const CartContext = createContext();
 
 export const useCart = () => useContext(CartContext);
-
-const API_BASE = 'http://localhost:5000/api/orders';
 
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState(() => {
@@ -23,7 +22,7 @@ export const CartProvider = ({ children }) => {
   const fetchUserOrders = async (rollNumber) => {
     try {
         const token = localStorage.getItem('token');
-        const response = await fetch(`${API_BASE}/user/${rollNumber}`, {
+        const response = await fetch(`${API_BASE}/orders/${rollNumber}`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         const data = await response.json();
@@ -36,7 +35,7 @@ export const CartProvider = ({ children }) => {
   const fetchAllOrders = async () => {
     try {
         const token = localStorage.getItem('token');
-        const response = await fetch(`${API_BASE}`, {
+        const response = await fetch(`${API_BASE}/orders`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         const data = await response.json();
@@ -58,7 +57,7 @@ export const CartProvider = ({ children }) => {
 
   const removeFromCart = (id) => {
     setCart(prev => prev.filter(item => item.id !== id));
-    showToast("Item removed from cart", "error");
+    showToast("Item removed from basket", "error");
   };
 
   const updateQuantity = (id, delta) => {
@@ -76,7 +75,7 @@ export const CartProvider = ({ children }) => {
   const placeOrder = async (user, cartItems, paymentMethod, totals) => {
     try {
         const token = localStorage.getItem('token');
-        const response = await fetch(`${API_BASE}`, {
+        const response = await fetch(`${API_BASE}/orders`, {
           method: 'POST',
           headers: { 
               'Content-Type': 'application/json',
@@ -94,10 +93,10 @@ export const CartProvider = ({ children }) => {
         });
 
         const data = await response.json();
-        if (!response.ok) throw new Error(data.message || 'Order failed');
+        if (!response.ok) throw new Error(data.message || 'Logistics failed.');
 
         clearCart();
-        showToast("Order placed successfully!", "success");
+        showToast("Order logistics initialized!", "success");
         return { success: true, orderId: data.order_id };
     } catch (err) {
         showToast(err.message, 'error');
@@ -108,7 +107,7 @@ export const CartProvider = ({ children }) => {
   const updateOrderStatus = async (orderId, status) => {
     try {
         const token = localStorage.getItem('token');
-        const response = await fetch(`${API_BASE}/${orderId}/status`, {
+        const response = await fetch(`${API_BASE}/orders/${orderId}`, {
             method: 'PUT',
             headers: { 
                 'Content-Type': 'application/json',
@@ -118,11 +117,11 @@ export const CartProvider = ({ children }) => {
         });
 
         const data = await response.json();
-        if (!response.ok) throw new Error(data.message || 'Update failed');
+        if (!response.ok) throw new Error(data.message || 'State update failed.');
 
         // Refresh orders after status update
         fetchAllOrders();
-        showToast(`Order updated to ${status}`, "info");
+        showToast(`Logistics updated to ${status}`, "info");
     } catch (err) {
         showToast(err.message, 'error');
     }

@@ -1,15 +1,34 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from '../../components/Navbar';
 import FoodCard from '../../components/FoodCard';
 import { useAuth } from '../../context/AuthContext';
-import { menuData } from '../../data/menuData';
 import { Link } from 'react-router-dom';
+import { API_BASE } from '../../api/config';
 
 const Home = () => {
   const { user } = useAuth();
+  const [menuItems, setMenuItems] = useState([]);
+  const [loading, setLoading] = useState(true);
   
-  // Pick specific items for featured section
-  const featured = menuData.filter(i => [1, 5, 2, 6].includes(i.id));
+  useEffect(() => {
+    const fetchMenu = async () => {
+      try {
+        const response = await fetch(`${API_BASE}/menu`);
+        const data = await response.json();
+        if (response.ok) {
+          setMenuItems(data);
+        }
+      } catch (err) {
+        console.error('Inventory Fetch Error:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchMenu();
+  }, []);
+
+  // Pick specific items for featured section (Safe handling if item IDs are strings or shifted)
+  const featured = menuItems.slice(0, 4);
 
   return (
     <div style={{ paddingTop: '64px', minHeight: '100vh', background: '#FAFAF8' }}>
@@ -55,7 +74,6 @@ const Home = () => {
             </div>
           </div>
           <div style={{ flex: 1, position: 'relative' }}>
-            {/* Hero Image Container */}
             <div className="fade-in" style={{ 
                 width: '100%', 
                 height: '520px', 
@@ -67,7 +85,6 @@ const Home = () => {
                 position: 'relative',
                 zIndex: 2
             }} />
-            {/* Decorative Element */}
             <div style={{
                 position: 'absolute',
                 top: '-30px',
@@ -95,9 +112,15 @@ const Home = () => {
             }}>Full Menu Explorer →</Link>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '30px', justifyContent: 'center' }}>
-            {featured.map(item => (
-              <FoodCard key={item.id} food={item} />
-            ))}
+            {loading ? (
+                [...Array(4)].map((_, i) => (
+                    <div key={i} className="img-loading" style={{ width: '300px', height: '350px', borderRadius: '20px' }}></div>
+                ))
+            ) : (
+                featured.map(item => (
+                    <FoodCard key={item.id} food={item} />
+                ))
+            )}
           </div>
         </section>
 
@@ -113,7 +136,6 @@ const Home = () => {
             overflow: 'hidden',
             boxShadow: '0 20px 60px rgba(15,23,42,0.2)'
         }}>
-           {/* Circles Overlay */}
            <div style={{ position: 'absolute', top: '-50px', right: '-50px', width: '200px', height: '200px', background: 'rgba(255,107,53,0.1)', borderRadius: '50%' }} />
            
            <h2 style={{ fontSize: '3.5rem', marginBottom: '16px', color: 'white', fontWeight: 800, fontFamily: 'var(--font-display)' }}>

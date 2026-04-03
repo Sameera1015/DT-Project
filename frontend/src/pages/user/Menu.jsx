@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from '../../components/Navbar';
 import FoodCard from '../../components/FoodCard';
+import { API_BASE } from '../../api/config';
 
 const Menu = () => {
   const [menuItems, setMenuItems] = useState([]);
@@ -19,13 +20,13 @@ const Menu = () => {
   useEffect(() => {
     const fetchMenu = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/menu');
+        const response = await fetch(`${API_BASE}/menu`);
         const data = await response.json();
         if (response.ok) {
           setMenuItems(data);
         }
       } catch (err) {
-        console.error('Menu Fetch Error:', err);
+        console.error('Inventory Fetch Error:', err);
       } finally {
         setLoading(false);
       }

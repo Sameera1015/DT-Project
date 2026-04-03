@@ -12,7 +12,10 @@ const Dashboard = () => {
 
   const stats = useMemo(() => {
     const today = new Date().toISOString().split('T')[0];
-    const todayOrders = orders.filter(o => o.created_at.split('T')[0] === today);
+    const todayOrders = orders.filter(o => {
+        const dateStr = o.created_at instanceof Date ? o.created_at.toISOString() : String(o.created_at);
+        return dateStr.split('T')[0] === today;
+    });
     const pendingOrders = orders.filter(o => o.status !== 'Delivered');
     const revenue = todayOrders.reduce((acc, o) => acc + parseFloat(o.total), 0);
     const uniqueUsers = new Set(todayOrders.map(o => o.roll_number)).size;

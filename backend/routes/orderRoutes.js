@@ -4,8 +4,8 @@ const { placeOrder, getUserOrders, getAllOrders, updateOrderStatus } = require('
 const { authMiddleware, isAdmin } = require('../middleware/authMiddleware');
 
 router.post('/', authMiddleware, placeOrder);
-router.get('/user/:rollNumber', authMiddleware, getUserOrders);
+router.get('/:rollNumber', authMiddleware, getUserOrders);
 router.get('/', authMiddleware, isAdmin, getAllOrders);
-router.put('/:id/status', authMiddleware, isAdmin, updateOrderStatus);
+router.put('/:id', authMiddleware, isAdmin, updateOrderStatus);
 
 module.exports = router;

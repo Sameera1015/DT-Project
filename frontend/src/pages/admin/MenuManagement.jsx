@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import AdminSidebar from '../../components/AdminSidebar';
 import { useToast } from '../../context/ToastContext';
+import { API_BASE } from '../../api/config';
 
 const MenuManagement = () => {
   const [menuItems, setMenuItems] = useState([]);
@@ -10,11 +11,11 @@ const MenuManagement = () => {
 
   const fetchMenu = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/menu');
+      const response = await fetch(`${API_BASE}/menu`);
       const data = await response.json();
       if (response.ok) setMenuItems(data);
     } catch (err) {
-      showToast('Logistics retrieval failed', 'error');
+      showToast('Inventory retrieval failed', 'error');
     } finally {
       setLoading(false);
     }
@@ -27,7 +28,7 @@ const MenuManagement = () => {
   const toggleAvailability = async (item) => {
     try {
         const token = localStorage.getItem('token');
-        const response = await fetch(`http://localhost:5000/api/menu/${item.id}`, {
+        const response = await fetch(`${API_BASE}/menu/${item.id}`, {
             method: 'PUT',
             headers: { 
                 'Content-Type': 'application/json',
@@ -40,14 +41,14 @@ const MenuManagement = () => {
             showToast(`${item.name} availability toggled`, 'info');
         }
     } catch (err) {
-        showToast('Update failed', 'error');
+        showToast('Update logic failure', 'error');
     }
   };
 
   const handlePriceEdit = async (item, newPrice) => {
     try {
         const token = localStorage.getItem('token');
-        const response = await fetch(`http://localhost:5000/api/menu/${item.id}`, {
+        const response = await fetch(`${API_BASE}/menu/${item.id}`, {
             method: 'PUT',
             headers: { 
                 'Content-Type': 'application/json',
@@ -57,7 +58,7 @@ const MenuManagement = () => {
         });
         if (response.ok) fetchMenu();
     } catch (err) {
-        showToast('Price update failed', 'error');
+        showToast('Inventory billing failure', 'error');
     }
   };
 
@@ -66,7 +67,7 @@ const MenuManagement = () => {
     if (!newItem.name || !newItem.price) return;
     try {
         const token = localStorage.getItem('token');
-        const response = await fetch(`http://localhost:5000/api/menu`, {
+        const response = await fetch(`${API_BASE}/menu`, {
             method: 'POST',
             headers: { 
                 'Content-Type': 'application/json',
@@ -80,14 +81,14 @@ const MenuManagement = () => {
             setNewItem({ name: '', price: '', category: 'Snacks', image: '', description: '', available: true });
         }
     } catch (err) {
-        showToast('Engagement failed', 'error');
+        showToast('Unit engagement failure', 'error');
     }
   };
 
   const handleDelete = async (id) => {
       try {
           const token = localStorage.getItem('token');
-          const response = await fetch(`http://localhost:5000/api/menu/${id}`, {
+          const response = await fetch(`${API_BASE}/menu/${id}`, {
               method: 'DELETE',
               headers: { 'Authorization': `Bearer ${token}` }
           });
@@ -96,7 +97,7 @@ const MenuManagement = () => {
               showToast('Unit record relinquished', 'error');
           }
       } catch (err) {
-          showToast('Relinquish failed', 'error');
+          showToast('Record relinquishment failure', 'error');
       }
   };
 
@@ -127,7 +128,7 @@ const MenuManagement = () => {
                 </thead>
                 <tbody style={{ fontSize: '0.9rem' }}>
                     {loading ? (
-                        <tr><td colSpan="4" style={{ textAlign: 'center', padding: '40px' }}>Loading Logistics...</td></tr>
+                        <tr><td colSpan="4" style={{ textAlign: 'center', padding: '40px' }}>Loading Authorized Stream...</td></tr>
                     ) : (
                         menuItems.map(item => (
                         <tr key={item.id} style={{ borderBottom: '1.5px solid #F8FAFC', transition: '0.2s', opacity: item.available ? 1 : 0.6 }} className="menu-row">

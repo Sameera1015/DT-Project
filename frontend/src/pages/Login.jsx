@@ -24,7 +24,7 @@ const Login = () => {
     if (isRegistering) {
         const result = await register(name, rollNumber, password);
         if (result.success) {
-            showToast("Registration successful! Please login.", "success");
+            showToast("Identity catalogued. Please authorize to enter.", "success");
             setIsRegistering(false);
             setName('');
             setRollNumber('');
@@ -36,8 +36,9 @@ const Login = () => {
     } else {
         const result = await login(rollNumber, password, role);
         if (result.success) {
-          showToast(`Welcome back, ${role === 'admin' ? 'Administrator' : 'Student'}!`, 'success');
-          navigate(role === 'admin' ? '/admin/dashboard' : '/');
+          showToast(`Authorization granted, ${role === 'admin' ? 'Administrator' : 'Student'}!`, 'success');
+          // Perform role-based redirect
+          navigate(result.role === 'admin' ? '/admin/dashboard' : '/');
         } else {
           setError(result.message);
           showToast(result.message, 'error');
