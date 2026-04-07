@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from '../../components/Navbar';
+import Footer from '../../components/Footer';
 import FoodCard from '../../components/FoodCard';
 import { useAuth } from '../../context/AuthContext';
 import { Link } from 'react-router-dom';
@@ -144,13 +145,7 @@ const Home = () => {
         </div>
       </div>
 
-      <footer style={{ padding: '60px 0', textAlign: 'center', background: 'white', borderTop: '1px solid #F1F5F9' }}>
-        <h3 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '16px', color: '#0F172A' }}>CampusEats</h3>
-        <p style={{ color: '#94A3B8', fontSize: '0.85rem', maxWidth: '400px', margin: '0 auto 24px', padding: '0 20px' }}>
-          Providing high-quality campus nutrition since 2026. Certified by university alumni.
-        </p>
-        <p style={{ color: '#E2E8F0', fontSize: '0.75rem' }}>&copy; 2026 CampusEats. All rights reserved.</p>
-      </footer>
+      <Footer />
 
       <style>{`
         .btn-track:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1) !important; color: #FF6B35 !important; }

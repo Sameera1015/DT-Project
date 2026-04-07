@@ -3,15 +3,16 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
 exports.register = async (req, res) => {
-  const { name, rollNumber, password } = req.body;
+  const { name, rollNumber, password, role } = req.body;
   try {
     const userExist = await db.query('SELECT * FROM users WHERE roll_number = $1', [rollNumber]);
     if (userExist.rows.length > 0) return res.status(400).json({ success: false, message: 'Identity already catalogued.' });
 
     const hashedPass = await bcrypt.hash(password, 10);
+    const userRole = role || 'user';
     await db.query(
       'INSERT INTO users (name, roll_number, password, role) VALUES ($1, $2, $3, $4)',
-      [name, rollNumber, hashedPass, 'user']
+      [name, rollNumber, hashedPass, userRole]
     );
 
     res.status(201).json({ success: true, message: 'Identity engaged successfully.' });

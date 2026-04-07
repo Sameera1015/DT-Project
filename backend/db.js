@@ -98,6 +98,18 @@ const initDB = async () => {
             );
         }
     }
+    // FEEDBACK TABLE
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS feedback (
+        id SERIAL PRIMARY KEY,
+        user_name TEXT,
+        roll_number TEXT,
+        rating INTEGER,
+        description TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
+    
     console.log('Database verification complete.');
   } catch (err) {
     console.error('DB Initialization Error:', err);

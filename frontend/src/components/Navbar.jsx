@@ -32,6 +32,8 @@ const Navbar = () => {
   const navLinks = [
     { name: 'Menu', path: '/menu' },
     { name: 'Track', path: '/my-orders' },
+    { name: 'Design Thinking', path: '/design-thinking' },
+    { name: 'Feedback', path: '/feedback' },
     { name: 'Cart', path: '/cart', count: cartCount }
   ];
 

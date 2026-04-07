@@ -9,6 +9,8 @@ import Dashboard from './pages/admin/Dashboard';
 import Orders from './pages/admin/Orders';
 import MenuManagement from './pages/admin/MenuManagement';
 import Login from './pages/Login';
+import DesignThinking from './pages/user/DesignThinking';
+import Feedback from './pages/user/Feedback';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { ToastProvider } from './context/ToastContext';
@@ -37,6 +39,8 @@ function App() {
               <Route path="/cart" element={<ProtectedRoute role="user"><Cart /></ProtectedRoute>} />
               <Route path="/my-orders" element={<ProtectedRoute role="user"><MyOrders /></ProtectedRoute>} />
               <Route path="/payment" element={<ProtectedRoute role="user"><Payment /></ProtectedRoute>} />
+              <Route path="/design-thinking" element={<ProtectedRoute role="user"><DesignThinking /></ProtectedRoute>} />
+              <Route path="/feedback" element={<ProtectedRoute role="user"><Feedback /></ProtectedRoute>} />
 
               {/* Admin Routes */}
               <Route path="/admin/dashboard" element={<ProtectedRoute role="admin"><Dashboard /></ProtectedRoute>} />

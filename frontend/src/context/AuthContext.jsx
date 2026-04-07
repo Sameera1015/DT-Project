@@ -39,12 +39,12 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const register = async (name, rollNumber, password) => {
+  const register = async (name, rollNumber, password, role) => {
     try {
         const response = await fetch(`${API_BASE}/auth/register`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, rollNumber, password })
+          body: JSON.stringify({ name, rollNumber, password, role })
         });
   
         const data = await response.json();

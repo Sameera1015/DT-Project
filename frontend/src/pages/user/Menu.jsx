@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from '../../components/Navbar';
+import Footer from '../../components/Footer';
 import FoodCard from '../../components/FoodCard';
 import { API_BASE } from '../../api/config';
 
@@ -161,6 +162,8 @@ const Menu = () => {
           )}
         </div>
       </div>
+
+      <Footer />
 
       <style>{`
         .menu-search-input:focus { border-color: #FF6B35 !important; box-shadow: 0 4px 30px rgba(255,107,53,0.15) !important; }
