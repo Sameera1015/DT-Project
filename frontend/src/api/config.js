@@ -1,1 +1,1 @@
-export const API_BASE = "http://192.168.29.142:5000/api";
+export const API_BASE = "https://dt-project-usa1.onrender.com/api";
